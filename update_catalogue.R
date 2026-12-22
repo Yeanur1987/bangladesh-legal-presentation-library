@@ -32,6 +32,15 @@ catalogue <- data.frame(
 source("preview_helpers.R")
 catalogue$file_path <- canonical_path(catalogue$file_path)
 catalogue$download_link <- preview_url(catalogue$file_path)
+# Preserve full titles when a shortened filename is required by hosting limits.
+if (file.exists("data/title_overrides.csv")) {
+  overrides <- read.csv("data/title_overrides.csv", stringsAsFactors = FALSE,
+                        fileEncoding = "UTF-8")
+  idx <- match(catalogue$file_path, canonical_path(overrides$file_path))
+  selected <- !is.na(idx)
+  catalogue$title[selected] <- overrides$title[idx[selected]]
+}
+
 
 # Each mapping adds an existing file to one additional category.
 # Both catalogue records keep the identical download path.
