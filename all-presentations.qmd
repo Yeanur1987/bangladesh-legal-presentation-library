@@ -1,6 +1,7 @@
 ---
 title: "সকল প্রেজেন্টেশন"
 subtitle: "All Presentations"
+description: "Search the complete Bangladesh legal presentation catalogue in Bangla and English, with PowerPoint downloads and PDF slide previews."
 page-layout: full
 toc: false
 execute:
@@ -101,4 +102,25 @@ datatable(
     )
   )
 )
+```
+
+## Presentation titles
+
+Browse the complete text catalogue for a simple list of titles and original files.
+
+```{r}
+#| results: asis
+# A static HTML catalogue complements the interactive JavaScript table.
+# This also keeps individual presentation titles accessible to search crawlers.
+unique_files <- unique_files[order(unique_files$title), ]
+cat('<details class="text-catalogue"><summary>Show all presentation titles</summary><ul>\n')
+for (i in seq_len(nrow(unique_files))) {
+  cat(sprintf(
+    '<li><a href="%s" download>%s</a> (%s)</li>\n',
+    htmltools::htmlEscape(unique_files$download_link[i], attribute = TRUE),
+    htmltools::htmlEscape(unique_files$title[i]),
+    htmltools::htmlEscape(unique_files$format[i])
+  ))
+}
+cat('</ul></details>\n')
 ```

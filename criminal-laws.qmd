@@ -1,6 +1,7 @@
 ---
 title: "ফৌজদারি আইন ও কার্যবিধি"
 subtitle: "Criminal Law and Procedure"
+description: "Bangladesh criminal law and procedure (ফৌজদারি আইন ও কার্যবিধি) presentations, downloads and PDF previews."
 page-layout: full
 toc: false
 execute:

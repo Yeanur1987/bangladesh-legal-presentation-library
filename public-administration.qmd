@@ -1,6 +1,7 @@
 ---
 title: "জনপ্রশাসন"
 subtitle: "Public Administration"
+description: "Bangladesh public administration (জনপ্রশাসন) training presentations, with PowerPoint downloads and PDF previews."
 page-layout: full
 toc: false
 execute:

@@ -2,12 +2,16 @@ project:
   type: website
   output-dir: docs
   resources:
+    - ".nojekyll"
     - "downloads/**"
     - "previews/**"
     - "thumbnails/**"
 
 website:
   title: "Bangladesh Legal Presentation Library"
+  site-url: "https://yeanur1987.github.io/bangladesh-legal-presentation-library/"
+  description: "An open library of Bangladesh law and public administration PowerPoint presentations and PDFs. Browse mobile court laws, land laws, service rules and more."
+  open-graph: true
   search: true
   navbar:
     background: "#17483D"

@@ -1,6 +1,7 @@
 ---
 title: "Bangladesh Legal Presentation Library"
 subtitle: "বাংলাদেশের আইন ও প্রশাসন বিষয়ক প্রেজেন্টেশন সংগ্রহশালা"
+description: "Explore and download Bangladesh law and administration PowerPoint presentations and PDF resources: mobile court laws, land laws, public administration, service rules and criminal law."
 page-layout: full
 execute:
   echo: false
@@ -23,6 +24,8 @@ total_files <- length(unique(catalogue$file_path))
 ```
 
 বাংলাদেশের বিভিন্ন আইন, বিধি-বিধান, ভূমি ব্যবস্থাপনা, জনপ্রশাসন ও সরকারি কার্যক্রমবিষয়ক পাওয়ারপয়েন্ট প্রেজেন্টেশনের একটি উন্মুক্ত ডিজিটাল সংগ্রহশালা।
+
+Browse and download PowerPoint presentations and PDF resources on the laws of Bangladesh, mobile courts, land management, government service rules and public administration.
 
 ::: {.library-summary}
 **`r total_files`** unique resources across **6 categories**

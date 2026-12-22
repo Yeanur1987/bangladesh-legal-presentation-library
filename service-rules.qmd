@@ -1,6 +1,7 @@
 ---
 title: "সরকারি চাকরি সংক্রান্ত বিধিবিধান"
 subtitle: "Government Service Rules"
+description: "Bangladesh government service rules (সরকারি চাকরি সংক্রান্ত বিধিবিধান) presentations, PowerPoint downloads and PDF previews."
 page-layout: full
 toc: false
 execute:

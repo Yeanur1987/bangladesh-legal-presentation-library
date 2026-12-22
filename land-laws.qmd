@@ -1,6 +1,7 @@
 ---
 title: "ভূমি আইন ও ব্যবস্থাপনা"
 subtitle: "Land Laws and Management"
+description: "Bangladesh land law and land management presentations (ভূমি আইন ও ব্যবস্থাপনা), with PowerPoint downloads and PDF previews."
 page-layout: full
 toc: false
 execute:

@@ -1,6 +1,7 @@
 ---
 title: "মোবাইল কোর্টের আইনসমূহ"
 subtitle: "Mobile Court Laws and Presentations"
+description: "Browse Bangladesh mobile court law and training presentations (মোবাইল কোর্টের আইনসমূহ), with PowerPoint downloads and PDF previews."
 page-layout: full
 toc: false
 execute:
