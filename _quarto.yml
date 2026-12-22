@@ -1,0 +1,31 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - "downloads/**"
+    - "previews/**"
+    - "thumbnails/**"
+
+website:
+  title: "Bangladesh Legal Presentation Library"
+  search: true
+  navbar:
+    background: "#17483D"
+    foreground: white
+    left:
+      - href: index.qmd
+        text: Home
+      - href: all-presentations.qmd
+        text: All Presentations
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    include-after-body: presentation-viewer.html
+    mainfont: "Noto Sans Bengali"
+    fontsize: 17px
+    linestretch: 1.7
+    toc: false
+
+lang: en

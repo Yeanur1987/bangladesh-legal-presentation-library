@@ -1,0 +1,445 @@
+/* General appearance */
+
+body {
+  background-color: #f5f8f6;
+  font-family: "Noto Sans Bengali", Arial, sans-serif;
+  color: #24352e;
+  line-height: 1.8;
+}
+
+/* Homepage title */
+
+#title-block-header {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 35px;
+}
+
+#title-block-header h1 {
+  color: #17483D;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 21px;
+  color: #527065;
+}
+
+/* Category grid */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 25px;
+}
+
+/* Individual category cards */
+
+.category-card {
+  background: white;
+  border: 1px solid #dce5df;
+  border-top: 4px solid #17483D;
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: 0.2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+.category-card h3 {
+  color: #17483D;
+  font-size: 21px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  border: none;
+}
+
+.category-card p {
+  color: #64756c;
+  font-size: 16px;
+  margin-bottom: 0;
+}
+
+/* Tablet layout */
+
+@media (max-width: 992px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #title-block-header h1 {
+    font-size: 27px;
+  }
+
+  .category-card {
+    padding: 20px;
+  }
+}
+
+/* Presentation download buttons */
+
+.download-btn {
+  display: inline-block;
+  background-color: #17483D;
+  color: white !important;
+  padding: 7px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.download-btn:hover {
+  background-color: #246b55;
+  color: white !important;
+}
+
+/* Presentation table */
+
+table.dataTable thead th {
+  background-color: #17483D;
+  color: white;
+  padding: 12px;
+}
+
+table.dataTable tbody td {
+  vertical-align: middle;
+  padding: 12px;
+}
+
+.dataTables_filter input {
+  border: 1px solid #bacbc0;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.category-card h3 a {
+  color: #17483D;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.category-card h3 a:hover {
+  color: #298060;
+  text-decoration: underline;
+}
+
+/* Library summary */
+
+.library-summary {
+  background-color: #e4efe9;
+  border-radius: 10px;
+  padding: 15px 22px;
+  color: #17483D;
+  text-align: center;
+  font-size: 18px;
+  margin: 25px 0;
+}
+
+/* Dynamic category counts */
+
+.category-count {
+  display: inline-block;
+  background-color: #e4efe9;
+  color: #17483D;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+
+/* Browse all presentations */
+
+.browse-all {
+  text-align: center;
+  margin: 25px 0 35px;
+}
+
+.browse-all-btn {
+  display: inline-block;
+  background-color: #17483D;
+  color: white !important;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.browse-all-btn:hover {
+  background-color: #246b55;
+}
+
+/* Make the entire category card clickable */
+
+.category-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.category-card h3,
+.category-card h3 > a:not(.anchorjs-link) {
+  position: static;
+}
+
+.category-card h3 > a:not(.anchorjs-link)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.category-card:focus-within {
+  outline: 3px solid #298060;
+  outline-offset: 3px;
+}
+
+.category-card .anchorjs-link {
+  display: none;
+}
+
+/* Mobile-friendly interface */
+
+@media (max-width: 600px) {
+
+  /* Homepage title */
+
+  #title-block-header h1 {
+    font-size: 25px;
+    line-height: 1.35;
+  }
+
+  .subtitle {
+    font-size: 17px;
+  }
+
+  /* Category cards */
+
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .category-card {
+    padding: 18px;
+  }
+
+  .category-card h3 {
+    font-size: 18px;
+  }
+
+  /* Main catalogue button */
+
+  .browse-all-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+  }
+
+  /* Download buttons */
+
+  .download-btn {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  /* Search box */
+
+  .dataTables_filter {
+    width: 100%;
+    text-align: left !important;
+    margin: 15px 0;
+  }
+
+  .dataTables_filter label {
+    display: block;
+    width: 100%;
+  }
+
+  .dataTables_filter input {
+    width: 100%;
+    margin: 6px 0 0 !important;
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  /* Presentation tables */
+
+  table.dataTable {
+    font-size: 14px;
+  }
+
+  table.dataTable tbody td {
+    padding: 10px;
+  }
+
+  .dataTables_scrollBody {
+    overflow-x: auto !important;
+  }
+}
+
+
+
+/* Browser-readable presentation previews */
+.preview-btn {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid #17483D;
+  border-radius: 6px;
+  color: #17483D !important;
+  background: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.preview-btn:hover, .preview-btn:focus-visible {
+  background: #e4efe9;
+  color: #17483D !important;
+}
+.preview-unavailable {
+  color: #64756c;
+  font-size: 13px;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .preview-btn { padding: 10px 14px; }
+}
+
+/* In-page presentation viewer */
+body.viewer-scroll-lock { overflow: hidden; }
+.presentation-viewer {
+  color: #24352e;
+  background: #fff;
+  width: min(1120px, 94vw);
+  max-width: 94vw;
+  height: min(860px, 92vh);
+  height: min(860px, 92dvh);
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  box-shadow: 0 12px 44px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+.presentation-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.presentation-viewer::backdrop { background: rgba(13,34,28,.76); }
+.presentation-viewer.viewer-full {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 20px;
+  background: #17483D;
+  color: white;
+}
+.viewer-title {
+  color: white;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.viewer-close {
+  flex: 0 0 38px;
+  height: 38px;
+  font-size: 28px;
+  line-height: 1;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+}
+.viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  align-items: center;
+  background: #f5f8f6;
+  border-bottom: 1px solid #dce5df;
+}
+.viewer-expand {
+  margin-left: auto;
+  padding: 7px 14px;
+  border: 1px solid #17483D;
+  background: white;
+  color: #17483D;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.viewer-frame { width: 100%; flex: 1 1 0; min-height: 0; border: 0; background: #e7eae8; }
+.viewer-note { font-size: 12px; color: #52665e; padding: 5px 12px; margin: 0; }
+.presentation-viewer a:focus-visible,
+.presentation-viewer button:focus-visible { outline: 3px solid #298060; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .presentation-viewer { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .viewer-header { padding: 10px 12px; }
+  .viewer-toolbar { padding: 8px; gap: 6px; }
+  .viewer-expand { margin-left: 0; }
+  .viewer-toolbar .preview-btn, .viewer-toolbar .download-btn, .viewer-expand { padding: 8px 10px; font-size: 13px; }
+}
+
+/* First-slide thumbnails, clickable through the existing preview viewer */
+.cover-link.preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 136px;
+  height: 92px;
+  padding: 4px;
+  overflow: hidden;
+  background: #edf2ee;
+  border-color: #dce5df;
+  border-radius: 7px;
+  vertical-align: middle;
+}
+.cover-link.preview-btn:hover,
+.cover-link.preview-btn:focus-visible {
+  border-color: #17483D;
+  outline: 2px solid #298060;
+  outline-offset: 2px;
+}
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.cover-placeholder { display: block; color: #64756c; text-align: center; }
+@media (max-width: 600px) {
+  .cover-link.preview-btn { width: 100px; height: 70px; padding: 3px; }
+}

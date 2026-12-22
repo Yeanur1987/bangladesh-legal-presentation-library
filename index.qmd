@@ -1,0 +1,87 @@
+---
+title: "Bangladesh Legal Presentation Library"
+subtitle: "বাংলাদেশের আইন ও প্রশাসন বিষয়ক প্রেজেন্টেশন সংগ্রহশালা"
+page-layout: full
+execute:
+  echo: false
+---
+
+```{r}
+catalogue <- read.csv(
+  "data/presentations.csv",
+  fileEncoding = "UTF-8"
+)
+
+count_category <- function(selected_category) {
+  sum(
+    catalogue$category == selected_category,
+    na.rm = TRUE
+  )
+}
+
+total_files <- length(unique(catalogue$file_path))
+```
+
+বাংলাদেশের বিভিন্ন আইন, বিধি-বিধান, ভূমি ব্যবস্থাপনা, জনপ্রশাসন ও সরকারি কার্যক্রমবিষয়ক পাওয়ারপয়েন্ট প্রেজেন্টেশনের একটি উন্মুক্ত ডিজিটাল সংগ্রহশালা।
+
+::: {.library-summary}
+**`r total_files`** unique resources across **6 categories**
+:::
+
+::: {.browse-all}
+[Browse All Presentations](all-presentations.qmd){.browse-all-btn}
+:::
+
+## Browse by Category
+
+:::: {.category-grid}
+
+::: {.category-card}
+### [মোবাইল কোর্টের আইনসমূহ](mobile-court.qmd)
+
+Mobile Court Laws
+
+[`r count_category("mobile-court")` Resources]{.category-count}
+:::
+
+::: {.category-card}
+### [ভূমি আইন ও ব্যবস্থাপনা](land-laws.qmd)
+
+Land Laws and Management
+
+[`r count_category("land-laws")` Resources]{.category-count}
+:::
+
+::: {.category-card}
+### [জনপ্রশাসন](public-administration.qmd)
+
+Public Administration
+
+[`r count_category("public-administration")` Resources]{.category-count}
+:::
+
+::: {.category-card}
+### [সরকারি চাকরি সংক্রান্ত বিধিবিধান](service-rules.qmd)
+
+Government Service Rules
+
+[`r count_category("service-rules")` Resources]{.category-count}
+:::
+
+::: {.category-card}
+### [ফৌজদারি আইন ও কার্যবিধি](criminal-laws.qmd)
+
+Criminal Law and Procedure
+
+[`r count_category("criminal-laws")` Resources]{.category-count}
+:::
+
+::: {.category-card}
+### [অন্যান্য আইন ও বিধিবিধান](other-laws.qmd)
+
+Other Laws and Regulations
+
+[`r count_category("other-laws")` Resources]{.category-count}
+:::
+
+::::

@@ -1,0 +1,15 @@
+---
+title: "সরকারি চাকরি সংক্রান্ত বিধিবিধান"
+subtitle: "Government Service Rules"
+page-layout: full
+toc: false
+execute:
+  echo: false
+---
+
+[← Back to Homepage](index.qmd)
+
+```{r}
+source("category_table.R")
+presentation_table("service-rules")
+```

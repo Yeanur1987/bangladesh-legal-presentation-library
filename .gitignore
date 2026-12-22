@@ -1,0 +1,11 @@
+.DS_Store
+.Rproj.user/
+.quarto/
+.Rhistory
+.RData
+duplicate_archive/
+data/preview_log.csv
+data/thumbnail_log.csv
+
+/.quarto/
+**/*.quarto_ipynb

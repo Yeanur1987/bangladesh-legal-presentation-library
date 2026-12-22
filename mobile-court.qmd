@@ -1,0 +1,17 @@
+---
+title: "মোবাইল কোর্টের আইনসমূহ"
+subtitle: "Mobile Court Laws and Presentations"
+page-layout: full
+toc: false
+execute:
+  echo: false
+---
+
+[← Back to Homepage](index.qmd)
+
+মোবাইল কোর্ট সংক্রান্ত বিভিন্ন আইন ও প্রশিক্ষণ উপকরণের পাওয়ারপয়েন্ট এবং পিডিএফ সংগ্রহ।
+
+```{r}
+source("category_table.R")
+presentation_table("mobile-court")
+```

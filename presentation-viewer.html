@@ -1,0 +1,71 @@
+<dialog id="presentation-viewer" class="presentation-viewer" aria-labelledby="presentation-viewer-title">
+  <div class="viewer-header">
+    <h2 id="presentation-viewer-title" class="viewer-title"></h2>
+    <button type="button" class="viewer-close" aria-label="Close preview" autofocus>&times;</button>
+  </div>
+  <div class="viewer-toolbar">
+    <a class="viewer-original download-btn" href="#" download>Download original</a>
+    <a class="viewer-external preview-btn" href="#" target="_blank" rel="noopener">Open PDF in new tab</a>
+    <button type="button" class="viewer-expand" aria-pressed="false">Full screen</button>
+  </div>
+  <iframe class="viewer-frame" title="Presentation PDF preview" src="about:blank"></iframe>
+  <p class="viewer-note">If the PDF does not display on your device, select Open PDF in new tab.</p>
+</dialog>
+<script>
+(function () {
+  "use strict";
+  const viewer = document.getElementById("presentation-viewer");
+  if (!viewer || typeof viewer.showModal !== "function") return;
+  const title = viewer.querySelector(".viewer-title");
+  const frame = viewer.querySelector(".viewer-frame");
+  const original = viewer.querySelector(".viewer-original");
+  const external = viewer.querySelector(".viewer-external");
+  const close = viewer.querySelector(".viewer-close");
+  const expand = viewer.querySelector(".viewer-expand");
+  let opener = null;
+  let scrollWasLocked = false;
+  function setExpanded(value) {
+    viewer.classList.toggle("viewer-full", value);
+    expand.textContent = value ? "Exit full screen" : "Full screen";
+    expand.setAttribute("aria-pressed", String(value));
+  }
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest("a.preview-btn[data-download]");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // The original href remains a browser-native fallback.
+    const pdf = new URL(link.href, location.href);
+    const download = new URL(link.dataset.download, location.href);
+    if (pdf.origin !== location.origin || download.origin !== location.origin) return;
+    event.preventDefault();
+    opener = link;
+    title.textContent = link.dataset.title || "Presentation preview";
+    original.href = download.href;
+    external.href = pdf.href;
+    frame.title = title.textContent + " — PDF preview";
+    setExpanded(false);
+    scrollWasLocked = document.body.classList.contains("viewer-scroll-lock");
+    document.body.classList.add("viewer-scroll-lock");
+    viewer.showModal();
+    frame.src = pdf.href;
+    close.focus();
+  });
+  close.addEventListener("click", function () { viewer.close(); });
+  expand.addEventListener("click", function () {
+    setExpanded(!viewer.classList.contains("viewer-full"));
+  });
+  viewer.addEventListener("click", function (event) {
+    if (event.target !== viewer) return;
+    const rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  });
+  viewer.addEventListener("close", function () {
+    frame.src = "about:blank";
+    setExpanded(false);
+    if (!scrollWasLocked) document.body.classList.remove("viewer-scroll-lock");
+    if (opener && document.contains(opener)) opener.focus({preventScroll:true});
+    opener = null;
+  });
+}());
+</script>

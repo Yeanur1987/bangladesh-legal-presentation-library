@@ -1,0 +1,15 @@
+---
+title: "জনপ্রশাসন"
+subtitle: "Public Administration"
+page-layout: full
+toc: false
+execute:
+  echo: false
+---
+
+[← Back to Homepage](index.qmd)
+
+```{r}
+source("category_table.R")
+presentation_table("public-administration")
+```

@@ -1,0 +1,104 @@
+---
+title: "সকল প্রেজেন্টেশন"
+subtitle: "All Presentations"
+page-layout: full
+toc: false
+execute:
+  echo: false
+---
+
+[← Back to Homepage](index.qmd)
+
+```{r}
+library(DT)
+source("preview_helpers.R")
+
+# Read the complete catalogue
+
+catalogue <- read.csv(
+  "data/presentations.csv",
+  fileEncoding = "UTF-8"
+)
+
+# Define readable category names
+
+category_names <- c(
+  "mobile-court" = "Mobile Court",
+  "land-laws" = "Land Laws",
+  "public-administration" = "Public Administration",
+  "service-rules" = "Service Rules",
+  "criminal-laws" = "Criminal Laws",
+  "other-laws" = "Other Laws"
+)
+
+# Identify unique presentations
+
+unique_files <- catalogue[
+  !duplicated(catalogue$file_path), ]
+
+# Combine categories belonging to the same file
+
+unique_files$categories <- vapply(
+  unique_files$file_path,
+  function(path) {
+
+    matched <- catalogue$category[
+      catalogue$file_path == path
+    ]
+
+    paste(
+      unique(category_names[matched]),
+      collapse = ", "
+    )
+  },
+  character(1)
+)
+
+# Create download buttons
+
+unique_files$download <- sprintf(
+  '<a href="%s" class="download-btn" download>Download</a>',
+  htmltools::htmlEscape(
+    unique_files$download_link,
+    attribute = TRUE
+  )
+)
+
+# Prepare the searchable table
+
+display_table <- data.frame(
+  "Cover" = thumbnail_buttons(unique_files),
+  "Presentation Title" = unique_files$title,
+  "Category" = unique_files$categories,
+  "Format" = unique_files$format,
+  "Size (MiB)" = unique_files$size_mb,
+  "Preview" = preview_buttons(unique_files),
+  "Download" = unique_files$download,
+  check.names = FALSE
+)
+
+# Display the interactive table
+
+datatable(
+  display_table,
+  rownames = FALSE,
+  escape = c(2, 3, 4, 5),
+  selection = "none",
+  class = "stripe hover compact",
+  options = list(
+    pageLength = 20,
+    lengthMenu = c(10, 20, 50, 100),
+    scrollX = TRUE,
+    searchHighlight = TRUE,
+    autoWidth = TRUE,
+    order = list(list(1, "asc")),
+    columnDefs = list(
+      list(
+        targets = c(0, 5, 6),
+        orderable = FALSE,
+        searchable = FALSE
+      )
+    )
+  )
+)
+```
