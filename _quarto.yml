@@ -3,6 +3,7 @@ project:
   output-dir: docs
   resources:
     - ".nojekyll"
+    - "google0149917c234dd9a5.html"
     - "downloads/**"
     - "previews/**"
     - "thumbnails/**"
